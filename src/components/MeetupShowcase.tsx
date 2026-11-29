@@ -107,8 +107,18 @@ export function MeetupShowcase({ action }: { action?: ReactNode }) {
                 <img
                   src={event.cover}
                   alt={event.title}
-                  width={'coverWidth' in event ? event.coverWidth : undefined}
-                  height={'coverHeight' in event ? event.coverHeight : undefined}
+                  width={
+                    'coverWidth' in event &&
+                    typeof event.coverWidth === 'number'
+                      ? event.coverWidth
+                      : undefined
+                  }
+                  height={
+                    'coverHeight' in event &&
+                    typeof event.coverHeight === 'number'
+                      ? event.coverHeight
+                      : undefined
+                  }
                   loading="lazy"
                   decoding="async"
                   draggable={false}
